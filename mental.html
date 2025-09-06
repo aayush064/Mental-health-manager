@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MindMate — Mental Health</title>
+<link rel="stylesheet" href="style.css">
+<!-- Chart.js for future mood charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">MindMate</div>
+    <div class="header-actions">
+      <a href="index.html" class="btn">Home</a>
+      <a href="physical.html" class="btn">Physical</a>
+      <button id="notifBtn3" class="btn small">Enable Reminders</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <!-- Encouragement -->
+      <div class="card">
+        <h3>Daily Encouragement</h3>
+        <div id="encourage" class="largeText">You are doing your best — that is enough.</div>
+        <div class="row">
+          <button onclick="generateEncouragement()">Another</button>
+          <button onclick="showPage('dashboard')">Open Dashboard</button>
+        </div>
+      </div>
+
+      <!-- Emotion Vocabulary -->
+      <div class="card">
+        <h3>Emotion Vocabulary — tap to log</h3>
+        <div id="emotionContainer" class="emotionsGrid"></div>
+        <div class="muted">Logged today: <span id="emLogged">0</span></div>
+      </div>
+
+      <!-- Mood Insights -->
+      <div class="card">
+        <h3>Mood Insights</h3>
+        <button onclick="showMoodInsights()">Show Insights</button>
+        <div id="insights" class="muted"></div>
+      </div>
+
+      <!-- AI Assistant (offline pattern bot, can swap to API) -->
+      <div class="card">
+        <h3>AI Assistant (Therapist-style)</h3>
+        <div id="chatBox" class="chatBox"></div>
+        <div class="row">
+          <input id="chatInput" placeholder="Hi, I'm feeling..." />
+          <button onclick="sendChat()">Send</button>
+        </div>
+        <div class="muted">Tip: type "I feel anxious" or "I can't sleep".</div>
+      </div>
+
+      <!-- Journal -->
+      <div class="card">
+        <h3>Journal & Reflection</h3>
+        <textarea id="journalText" rows="4" placeholder="Write what happened today..."></textarea>
+        <div class="row">
+          <button onclick="saveJournal()">Save Entry</button>
+          <button onclick="showJournal()">View Entries</button>
+        </div>
+        <div id="journalList" class="list small"></div>
+      </div>
+
+      <!-- Breathing & Meditation (20+ presets) -->
+      <div class="card">
+        <h3>Breathing & Meditation</h3>
+        <p>Choose an exercise targeted for a state (Stress, Sleep, Focus, Energy, Calm)</p>
+        <div class="row">
+          <select id="breathSelect"></select>
+          <button onclick="startBreathing()">Start</button>
+          <button onclick="stopBreathing()">Stop</button>
+        </div>
+        <div id="breathArea" class="breathArea">
+          <div id="breathCircle" class="breathCircle"></div>
+          <div id="breathText" class="muted"></div>
+        </div>
+        <div class="muted">Animations guide your breathing. Try a 3 minute session.</div>
+      </div>
+
+      <!-- Emergency -->
+      <div class="card">
+        <h3>Emergency Help</h3>
+        <p>If you're in danger, contact local emergency services immediately.</p>
+        <a href="tel:112" class="btn red">Call Emergency (112)</a>
+        <div class="muted">Hotline (example): <a href="tel:988">988</a></div>
+      </div>
+    </section>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>

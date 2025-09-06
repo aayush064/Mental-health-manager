@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MindMate — Physical Health</title>
+<link rel="stylesheet" href="style.css">
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">MindMate</div>
+    <div class="header-actions">
+      <a href="index.html" class="btn">Home</a>
+      <a href="mental.html" class="btn">Mental</a>
+      <button id="notifBtn2" class="btn small">Enable Reminders</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <!-- Nutrition -->
+      <div class="card">
+        <h3>Nutrition & Calorie Counter</h3>
+        <div class="row">
+          <input id="foodSearch" placeholder="Search food (eg: apple)" />
+          <input id="foodCalInput" type="number" placeholder="Calories (optional)" />
+          <button onclick="addFoodFromUI()">Add</button>
+        </div>
+        <div class="muted">Quick suggestions:</div>
+        <div id="foodSuggestions" class="chips"></div>
+        <div id="foodList" class="list"></div>
+        <div class="muted">Total calories today: <strong id="calTotal">0</strong> kcal</div>
+        <button class="small red" onclick="clearFoods()">Clear today's foods</button>
+      </div>
+
+      <!-- Water -->
+      <div class="card">
+        <h3>Hydration</h3>
+        <div class="row">
+          <button onclick="addWater(250)">+250 ml</button>
+          <button onclick="addWater(500)">+500 ml</button>
+          <button onclick="addWater(1000)">+1000 ml</button>
+        </div>
+        <div class="muted">Today: <span id="waterTotal">0</span> ml</div>
+        <div class="progressBar"><div id="waterFill"></div></div>
+      </div>
+
+      <!-- Steps -->
+      <div class="card">
+        <h3>Steps</h3>
+        <div class="row">
+          <input id="stepInput" type="number" placeholder="Add custom steps (eg 1200)"/>
+          <button onclick="addCustomSteps()">Add</button>
+          <button onclick="addSteps(1000)">+1000</button>
+        </div>
+        <div class="muted">Today's steps: <span id="stepsTotal">0</span></div>
+      </div>
+
+      <!-- Heartbeat -->
+      <div class="card">
+        <h3>Heartbeat Monitor</h3>
+        <div class="row">
+          <input id="bpmInput" type="number" placeholder="Enter BPM" />
+          <button onclick="saveBpm()">Save</button>
+          <button onclick="simulateBpm()">Simulate</button>
+        </div>
+        <div class="muted">Last BPM: <span id="lastBpm">—</span></div>
+      </div>
+
+      <!-- Weight -->
+      <div class="card">
+        <h3>Weight Tracker</h3>
+        <div class="row">
+          <input id="weightInput" type="number" placeholder="Weight (kg)"/>
+          <button onclick="saveWeight()">Save</button>
+        </div>
+        <div id="weightChartContainer"><canvas id="weightChart"></canvas></div>
+      </div>
+
+      <!-- Sleep -->
+      <div class="card">
+        <h3>Sleep Log</h3>
+        <div class="row">
+          <input id="sleepHours" type="number" placeholder="Hours slept"/>
+          <button onclick="saveSleep()">Log</button>
+        </div>
+        <div class="muted">Last sleep: <span id="lastSleep">—</span> hrs</div>
+      </div>
+
+      <!-- Dashboard / Export -->
+      <div class="card">
+        <h3>Dashboard & Export</h3>
+        <div class="muted">Snapshot:</div>
+        <ul id="snapshot"></ul>
+        <button onclick="exportData()">Export JSON</button>
+        <a id="downloadLink"></a>
+      </div>
+
+    </section>
+  </main>
+
+<script src="app.js"></script>
+</body>
+</html>
